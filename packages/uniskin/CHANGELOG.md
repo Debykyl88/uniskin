@@ -1,5 +1,19 @@
 # uniskin
 
+## 1.7.0
+
+### Minor Changes
+
+- a188f0e: `uniskin check` now scans PHP, Twig and ERB files and skips class names built
+  at runtime. `uniskin --version` prints the installed version.
+
+### Patch Changes
+
+- a188f0e: Fix a build crash on keyframe names with RegExp characters and on `undefined`
+  token values (which now keep the default). `uniskin check` no longer reports
+  `data-class` attributes, and `uniskin add constructor` is rejected.
+- ada8ef1: Add npm keywords so the package is easier to find.
+
 ## 1.6.0
 
 ### Minor Changes
