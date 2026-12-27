@@ -121,6 +121,7 @@ export function Autocomplete<T>({
   const generated = useId();
   const inputId = id ?? generated;
   const listId = `${inputId}-list`;
+  const helperId = `${inputId}-helper`;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState<string | null>(null);
   const [active, setActive] = useState(-1); // nothing highlighted, as in MUI
@@ -205,6 +206,8 @@ export function Autocomplete<T>({
           id={inputId}
           className="ui-combobox-input"
           role="combobox"
+          aria-invalid={field.error || undefined}
+          aria-describedby={field.helperText ? helperId : undefined}
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"
@@ -272,7 +275,7 @@ export function Autocomplete<T>({
           </div>
         ) : null}
       </div>
-      {field.helperText ? <p className={field.error ? "ui-field-error" : "ui-field-hint"}>{field.helperText}</p> : null}
+      {field.helperText ? <p id={helperId} className={field.error ? "ui-field-error" : "ui-field-hint"}>{field.helperText}</p> : null}
     </div>
   );
 }
