@@ -22,14 +22,24 @@ const llmsTxt: Plugin = {
   },
 };
 
+/* The link preview image is the README's, emitted so there is only one copy. */
+const socialPreview: Plugin = {
+  name: "social-preview",
+  generateBundle() {
+    const source = readFileSync(join(root, "../../docs/assets/social-preview.png"));
+    this.emitFile({ type: "asset", fileName: "social-preview.png", source });
+  },
+};
+
 export default defineConfig({
-  plugins: [llmsTxt],
+  plugins: [llmsTxt, socialPreview],
   build: {
     rollupOptions: {
       input: {
         main: join(root, "index.html"),
         builder: join(root, "builder/index.html"),
         recipes: join(root, "recipes/index.html"),
+        compare: join(root, "compare/index.html"),
         ...frames,
       },
     },

@@ -36,7 +36,11 @@
     "css",
     "ui",
     "theme",
-    "adapter"
+    "adapter",
+    "tailwind-plugin",
+    "design-system",
+    "theming",
+    "components"
   ],
   "engines": {
     "node": ">=22"

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /frames/
+
+Sitemap: https://uniskin-css.vercel.app/sitemap.xml
