@@ -45,7 +45,7 @@
     "@tailwindcss/node": "^4.3.5",
     "@tailwindcss/oxide": "^4.3.5",
     "autoprefixer": "^10.4.27",
-    "esbuild": "^0.27.0",
+    "esbuild": "^0.28.1",
     "playwright": "~1.66.0",
     "pngjs": "^7.0.0",
     "postcss": "^8.5.6",
