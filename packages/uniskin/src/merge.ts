@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { missingCoverage, missingSlotCount } from "./coverage.js";
+import { loadAdapterJson } from "./adapter-json.js";
 import {
   INTENTS,
   SIZES,
@@ -115,6 +116,8 @@ export interface ResolveAdapterOptions {
  *
  * - `"default"` → the built-in theme (no merge needed)
  * - `"./my-adapter.js"` / absolute path → resolved from `options.base`
+ * - `"./my-theme.json"` → a declarative adapter, parsed and validated (see
+ *   `adapter-json.ts`); no code is executed
  *   (the declaring stylesheet's directory when invoked through `@plugin`,
  *   `process.cwd()` otherwise)
  * - `"shadcn"` → tries `@uniskin/shadcn`, `uniskin-adapter-shadcn`, `shadcn`
@@ -140,6 +143,11 @@ export function resolveAdapter(option: string, options?: ResolveAdapterOptions):
   const candidates = isPath
     ? [path.resolve(base, option)]
     : [`@uniskin/${option}`, `uniskin-adapter-${option}`, option];
+
+  // A `.json` path is declarative data: read and validated, never required.
+  if (isPath && path.extname(option).toLowerCase() === ".json") {
+    return loadAdapterJson(path.resolve(base, option));
+  }
 
   const failures: string[] = [];
   for (const candidate of candidates) {
