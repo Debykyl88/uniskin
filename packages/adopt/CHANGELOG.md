@@ -1,5 +1,11 @@
 # @uniskin/adopt
 
+## 0.1.2
+
+### Patch Changes
+
+- f1ffb8f: Update esbuild to 0.28.1 or later, which fixes a file read issue in its Windows development server.
+
 ## 0.1.1
 
 ### Patch Changes
