@@ -52,6 +52,17 @@ function scrapeVars(body: string): Record<string, string> {
   return out;
 }
 
+/** Index of the `}` that closes the block whose body starts at `start`. */
+function blockEnd(text: string, start: number): number {
+  let depth = 1;
+  let i = start;
+  for (; i < text.length && depth > 0; i++) {
+    if (text[i] === "{") depth++;
+    else if (text[i] === "}") depth--;
+  }
+  return i - 1;
+}
+
 /**
  * Find `<selector> { … }` blocks whose selector is exactly `:root` or
  * `.dark` (whitespace-tolerant) and scrape their `--*` declarations.
@@ -60,16 +71,14 @@ function varsIn(source: string): { light: Record<string, string>; dark: Record<s
   const text = stripComments(source);
   const light: Record<string, string> = {};
   const dark: Record<string, string> = {};
+  const darkMedia = [...text.matchAll(/@media[^{]*prefers-color-scheme\s*:\s*dark[^{]*\{/g)].map(
+    (m) => [m.index, blockEnd(text, m.index + m[0].length)] as const,
+  );
   for (const m of text.matchAll(/(:root|\.dark)\s*\{/g)) {
-    const target = m[1] === ":root" ? light : dark;
-    let depth = 1;
-    let i = m.index + m[0].length;
-    const start = i;
-    for (; i < text.length && depth > 0; i++) {
-      if (text[i] === "{") depth++;
-      else if (text[i] === "}") depth--;
-    }
-    Object.assign(target, scrapeVars(text.slice(start, i - 1)));
+    const inDarkMedia = darkMedia.some(([from, to]) => m.index > from && m.index < to);
+    const target = m[1] === ":root" && !inDarkMedia ? light : dark;
+    const start = m.index + m[0].length;
+    Object.assign(target, scrapeVars(text.slice(start, blockEnd(text, start))));
   }
   return { light, dark };
 }

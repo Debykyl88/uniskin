@@ -930,6 +930,10 @@ export function scanApp(rootIn: string, opts: ScanOptions = {}): ScanResult {
         if (b) {
           targetAbs = resolveSpecifier(b.module, info.abs, root, aliases);
           imported = b.imported;
+        } else if (keptFiles.get(info.abs)?.some((m) => m.name === raw.tag)) {
+          // defined and used in the same file, so there is no import to follow
+          targetAbs = info.abs;
+          imported = raw.tag;
         }
       }
       if (!targetAbs || !imported) continue;
