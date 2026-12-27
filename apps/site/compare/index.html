@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uniskin compared with daisyUI and shadcn/ui</title>
+    <link rel="canonical" href="https://uniskin-css.vercel.app/compare/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Uniskin compared with daisyUI and shadcn/ui" />
+    <meta property="og:description" content="How Uniskin differs from daisyUI and shadcn/ui: what you install, what you write in your markup, how you change the look, and when the others are the better choice." />
+    <meta property="og:url" content="https://uniskin-css.vercel.app/compare/" />
+    <meta property="og:image" content="https://uniskin-css.vercel.app/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="description" content="How Uniskin differs from daisyUI and shadcn/ui: what you install, what you write in your markup, how you change the look, and when the others are the better choice." />
+    <link rel="stylesheet" href="../src/site.css" />
+    <script>
+      /* Apply the stored/OS appearance before first paint to avoid a flash. */
+      (() => {
+        const q = new URLSearchParams(location.search);
+        const stored = localStorage.getItem("uniskin-appearance");
+        const dark = q.has("dark")
+          ? q.get("dark") === "1" || q.get("dark") === "true"
+          : stored
+            ? stored === "dark"
+            : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="wordmark" href="/" aria-label="Uniskin home">
+          uniskin<span class="wordmark-dot">.</span><span class="wordmark-tld">dev</span>
+        </a>
+        <nav class="head-nav" aria-label="Site">
+          <a href="/#how">How it works</a>
+          <a href="/#adapters">Adapters</a>
+          <a href="/recipes/">Recipes</a>
+          <a href="/compare/" aria-current="page">Compare</a>
+          <a href="/builder/">Skin builder</a>
+        </nav>
+        <a class="head-gh" href="https://github.com/Munawarhussain729/uniskin">GitHub</a>
+      </div>
+    </header>
+
+    <main class="wrap compare">
+      <p class="eyebrow">Compare</p>
+      <h1 class="display">Uniskin, daisyUI and shadcn/ui.</h1>
+      <p class="lede">All three build on Tailwind CSS. They differ in who owns the look and what you change when you want another one.</p>
+
+      <div class="compare-scroll" role="region" aria-label="Comparison table" tabindex="0">
+        <table class="compare-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row"><td></td><th scope="col" role="columnheader">Uniskin</th><th scope="col" role="columnheader">daisyUI</th><th scope="col" role="columnheader">shadcn/ui</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">What you add</th><td role="cell" data-col="Uniskin">A Tailwind plugin, plus an adapter package for a non-default look</td><td role="cell" data-col="daisyUI">A Tailwind plugin</td><td role="cell" data-col="shadcn/ui">Component source code, copied into your project</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">What you write</th><td role="cell" data-col="Uniskin"><code>ui-button ui-primary</code></td><td role="cell" data-col="daisyUI"><code>btn btn-primary</code></td><td role="cell" data-col="shadcn/ui"><code>&lt;Button /&gt;</code></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">To change the look</th><td role="cell" data-col="Uniskin">Change the adapter line in your CSS</td><td role="cell" data-col="daisyUI">Pick or define a theme</td><td role="cell" data-col="shadcn/ui">Edit your theme variables or the component code</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Component behaviour</th><td role="cell" data-col="Uniskin">None. CSS only</td><td role="cell" data-col="daisyUI">CSS first</td><td role="cell" data-col="shadcn/ui">Included, through React primitives</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">Works without React</th><td role="cell" data-col="Uniskin">Yes</td><td role="cell" data-col="daisyUI">Yes</td><td role="cell" data-col="shadcn/ui">The official components are React</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="compare-pick">
+        <h2>Pick Uniskin when</h2>
+        <p>You want one set of class names that can wear a different design system later, for example across several products or client brands.</p>
+        <h2>Pick daisyUI when</h2>
+        <p>You want a large, established library with many built-in themes and you do not expect to leave its design language.</p>
+        <h2>Pick shadcn/ui when</h2>
+        <p>You build with React and want accessible, interactive components whose source you own and edit.</p>
+      </section>
+
+      <p class="compare-note">Uniskin is much younger than both and has a smaller community. Check each project's own documentation before deciding: <a href="https://daisyui.com/">daisyUI</a>, <a href="https://ui.shadcn.com/docs">shadcn/ui</a>.</p>
+    </main>
+  </body>
+</html>
