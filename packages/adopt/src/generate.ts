@@ -160,7 +160,7 @@ function droppedBy(
   return [...out];
 }
 
-function slotClassLists(component: ComponentModel): {
+export function slotClassLists(component: ComponentModel): {
   lists: SlotList[];
   claims: Map<string, { axis: string; value: string }[]>;
   unmappedExtras: { condition: string; classes: string[] }[];

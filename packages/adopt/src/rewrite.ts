@@ -3,7 +3,8 @@ import path from "node:path";
 import ts from "typescript";
 import type { ComponentName } from "uniskin/adapter";
 import type { ComponentModel } from "./model.js";
-import { modifierClass, vocabularyName } from "./plan.js";
+import { modifierClass, vocabularyName, ClashError, assertNoClashes } from "./plan.js";
+import { slotClassLists } from "./generate.js";
 import { scanApp } from "./scan.js";
 
 /**
@@ -97,6 +98,13 @@ function findCvaCall(sf: ts.SourceFile, varName: string): ts.CallExpression | nu
 function planComponent(component: ComponentModel, sf: ts.SourceFile, text: string): Plan {
   const slot = vocabularyName(component);
   if (!slot) throw new Skip(component.vocabNote ?? "no uniskin vocabulary word");
+  /* the same check generate runs: two values must not share a modifier class */
+  try {
+    assertNoClashes(component.name, slotClassLists(component).claims);
+  } catch (e) {
+    if (e instanceof ClashError) throw new Skip(e.message.replace("adopt generate: ", ""));
+    throw e;
+  }
   if (component.label !== "automatic")
     throw new Skip(component.notes.join("; ") || "needs review before it can be rewritten");
   if (component.extras.some((e) => e.condition === null))
