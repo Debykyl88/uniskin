@@ -85,7 +85,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {endIcon}
     </>
   );
-  if (href && !disabled) {
+  if (href && !disabled && !loading) {
     return (
       <a {...(rest as ComponentProps<"a">)} ref={ref as unknown as ComponentProps<"a">["ref"]} className={classes} href={href}>
         {content}
@@ -131,7 +131,8 @@ const FAB_SIZE = { small: "2.5rem", medium: "3rem", large: "3.5rem" };
 
 /** Floating action button: a round `ui-button` sized for a single icon. */
 export const Fab = forwardRef<HTMLButtonElement, ButtonProps>(function Fab(
-  { color = "primary", size = "medium", className, style, children, ...rest },
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Button-only props must not reach the DOM
+  { color = "primary", size = "medium", variant: _variant, fullWidth: _fullWidth, startIcon, endIcon, loading, disabled, className, style, children, ...rest },
   ref,
 ) {
   return (
@@ -139,10 +140,14 @@ export const Fab = forwardRef<HTMLButtonElement, ButtonProps>(function Fab(
       type="button"
       {...rest}
       ref={ref}
-      className={cx("ui-button", COLOR[color], "rounded-full p-0", className)}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={cx("ui-button", COLOR[color], "rounded-full p-0", loading && "ui-loading", className)}
       style={{ width: FAB_SIZE[size], height: FAB_SIZE[size], minWidth: 0, ...style }}
     >
+      {startIcon}
       {children}
+      {endIcon}
     </button>
   );
 });
@@ -291,6 +296,8 @@ export function Snackbar({
 }: SnackbarProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
+  /* a toast closed while hovered gets no mouseleave */
+  if (!open && paused) setPaused(false);
   /* read through a ref so an inline onClose doesn't restart the timer on every render */
   const onCloseRef = useRef(onClose);
   useEffect(() => {

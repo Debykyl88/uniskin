@@ -1,18 +1,6 @@
 "use client";
 
-import {
-  Children,
-  cloneElement,
-  createContext,
-  forwardRef,
-  isValidElement,
-  useContext,
-  useState,
-  type ComponentPropsWithoutRef,
-  type ReactElement,
-  type ReactNode,
-  type SyntheticEvent,
-} from "react";
+import { Children, cloneElement, createContext, forwardRef, isValidElement, useContext, useState, type ComponentPropsWithoutRef, type ReactElement, type ReactNode, type SyntheticEvent, useLayoutEffect, useRef } from "react";
 import { cx } from "./shared.js";
 
 /* ---------------------------------------------------------------- overlays */
@@ -23,14 +11,23 @@ export interface ModalProps extends Omit<ComponentPropsWithoutRef<"div">, "onClo
 }
 
 /** A native modal dialog that centres whatever you put in it. */
-export function Modal({ open, onClose, className, children, ...rest }: ModalProps) {
-  if (!open) return null;
+export function Modal({ open, ...rest }: ModalProps) {
+  return open ? <OpenModal {...rest} /> : null;
+}
+
+function OpenModal({ onClose, className, children, ...rest }: Omit<ModalProps, "open">) {
+  const ref = useRef<HTMLDialogElement>(null);
+  /* close() while the dialog is still on the page, so the browser returns focus */
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    return () => dialog.close();
+  }, []);
   return (
     <dialog
       {...(rest as ComponentPropsWithoutRef<"dialog">)}
-      ref={(node) => {
-        if (node && !node.open) node.showModal();
-      }}
+      ref={ref}
       className={cx("ui-modal", className)}
       onCancel={(event) => {
         event.preventDefault();
@@ -280,7 +277,7 @@ export function SimpleTreeView({ className, onKeyDown, ...rest }: ComponentProps
         else if (event.key === "ArrowUp") target = items[index - 1];
         else if (event.key === "Home") target = items[0];
         else if (event.key === "End") target = items[items.length - 1];
-        else if (event.key === "ArrowRight" && branch && !branch.open) branch.open = true;
+        else if (event.key === "ArrowRight" && branch && !branch.open && items[index].getAttribute("aria-disabled") !== "true") branch.open = true;
         else if (event.key === "ArrowLeft" && branch?.open) branch.open = false;
         else return;
         event.preventDefault();
@@ -318,7 +315,13 @@ export function TreeItem({ itemId, label, defaultExpanded, selected, disabled, c
   return (
     <li role="treeitem" data-item-id={itemId} aria-expanded={expanded} aria-selected={selected || undefined} aria-disabled={disabled || undefined} {...rest}>
       <details open={expanded} onToggle={(event) => setExpanded(event.currentTarget.open)}>
-        <summary className={cx("ui-tree-item", selected && "ui-active", disabled && "ui-disabled", className)}>{label}</summary>
+        <summary
+          aria-disabled={disabled || undefined}
+          className={cx("ui-tree-item", selected && "ui-active", disabled && "ui-disabled", className)}
+          onClick={disabled ? (event) => event.preventDefault() : undefined}
+        >
+          {label}
+        </summary>
         <ul className="ui-tree-group" role="group">
           {children}
         </ul>

@@ -220,16 +220,22 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(
     };
   }, [open, anchorEl]);
 
+  /* read through a ref so an inline onClose doesn't move focus back on every render */
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
   useEffect(() => {
     if (!open) return;
     ref.current?.querySelector<HTMLElement>('[role="menuitem"]:not(:disabled):not([aria-disabled="true"])')?.focus();
     const outside = (event: Event) => {
       const target = event.target as Node;
-      if (!ref.current?.contains(target) && !anchorEl?.contains(target)) onClose?.(event, "backdropClick");
+      if (!ref.current?.contains(target) && !anchorEl?.contains(target)) onCloseRef.current?.(event, "backdropClick");
     };
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
-  }, [open, anchorEl, onClose]);
+  }, [open, anchorEl]);
 
   /* The menu keyboard contract: arrows wrap, Home/End jump, Tab closes. */
   function onKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
