@@ -19,6 +19,7 @@ const EXTENSIONS = new Set([
   ".mjs", ".cjs", ".mts", ".cts",
   ".vue", ".svelte", ".astro", ".mdx",
   ".php", ".twig", ".erb",
+  ".liquid", ".heex", ".razor", ".cshtml", ".njk", ".hbs",
 ]);
 const SKIP_DIRS = new Set(["node_modules", "dist", "build", "coverage", "out", ".git", ".next", ".nuxt", ".svelte-kit"]);
 
