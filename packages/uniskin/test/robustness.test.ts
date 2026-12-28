@@ -53,6 +53,11 @@ describe("uniskin check", () => {
     expect(await run("check")).toBe(0);
   });
 
+  it("ignores class names built by a Razor expression", async () => {
+    write("page.razor", '<button class="ui-button ui-@intent">Save</button>');
+    expect(await run("check")).toBe(0);
+  });
+
   it("ignores data-class but still reads :class", async () => {
     write("a.html", '<i data-class="ui-nonsense"></i>');
     expect(await run("check")).toBe(0);
