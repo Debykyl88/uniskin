@@ -34,16 +34,29 @@ experimental `@uniskin/react` component package — a 0.x line outside the
 ## Quick start
 
 ```sh
-pnpm add uniskin            # core plugin + built-in default skin
-pnpm add @uniskin/shadcn    # optional adapter
-pnpm add @uniskin/daisyui   # optional adapter
-pnpm add @uniskin/bootstrap  # optional adapter
-pnpm add @uniskin/flowbite   # optional adapter
-pnpm add @uniskin/radix      # optional adapter
+pnpm add uniskin     # or: npm install uniskin
 ```
 
-Then in your Tailwind v4 entry CSS, add the `@plugin` line shown above — or let
-the CLI do both steps: `npx uniskin init` (see [docs/cli.md](docs/cli.md)).
+In your Tailwind v4 entry CSS:
+
+```css
+@import "tailwindcss";
+@plugin "uniskin";
+```
+
+That gives you the built-in default skin. To change the look, install an
+adapter and name it in the `@plugin` line:
+
+| Look | Install | `@plugin` line |
+|------|---------|----------------|
+| shadcn/ui | `pnpm add @uniskin/shadcn` | `@plugin "uniskin" { adapter: "shadcn"; }` |
+| daisyUI | `pnpm add @uniskin/daisyui` | `@plugin "uniskin" { adapter: "daisyui"; }` |
+| Bootstrap | `pnpm add @uniskin/bootstrap` | `@plugin "uniskin" { adapter: "bootstrap"; }` |
+| Flowbite | `pnpm add @uniskin/flowbite` | `@plugin "uniskin" { adapter: "flowbite"; }` |
+| Radix Themes | `pnpm add @uniskin/radix` | `@plugin "uniskin" { adapter: "radix"; }` |
+| Your own | none, see [Writing your own adapter](#writing-your-own-adapter) | `@plugin "uniskin" { adapter: "./my-adapter.ts"; }` |
+
+Or let the CLI do both steps: `npx uniskin init` (see [docs/cli.md](docs/cli.md)).
 See [docs/getting-started.md](docs/getting-started.md) for the full guide —
 install, adapters, `prefix`, dark mode and troubleshooting.
 
