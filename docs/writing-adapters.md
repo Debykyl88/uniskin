@@ -272,6 +272,42 @@ Measured on the CI Node matrix (22 and 24):
 - Whatever Node cannot load is named — path and underlying cause — in
   the `Could not resolve adapter` error.
 
+## Declarative JSON adapters
+
+If you only need tokens and component rules, write the adapter as JSON
+instead of code. The file describes the same object `defineAdapter` takes:
+
+```json
+{
+  "$schema": "./node_modules/uniskin/adapter.schema.json",
+  "name": "my-theme",
+  "tokens": { "--ui-primary": "#5b21b6" },
+  "components": {
+    "button": {
+      "base": { "border-radius": "9999px" },
+      "intents": { "primary": { "--ui-bg": "var(--ui-primary)" } }
+    }
+  }
+}
+```
+
+```css
+@plugin "uniskin" { adapter: "./my-theme.json"; }
+```
+
+- The file is read as text and parsed with `JSON.parse`. Nothing in it is
+  executed, so a JSON adapter does not carry the build-time risk of a `.js`
+  adapter.
+- It is validated before it is merged. Unknown keys, components outside the
+  vocabulary, intents, styles, sizes or states that do not exist, bad token
+  names and the keys `__proto__`, `constructor` and `prototype` (at any depth)
+  are rejected with every problem listed.
+- `adapter.schema.json` is published with the package
+  (`uniskin/adapter.schema.json`). Point the `$schema` field at it for editor
+  completion and inline errors.
+- Anything a JSON adapter can express, a `.js` adapter can express too. Use
+  `.js` when you need to compute values in code.
+
 ## Checking an adapter
 
 Nothing in an adapter is required: whatever it leaves out falls back to the

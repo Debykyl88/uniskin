@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "uniskin declarative adapter",
+  "description": "A uniskin theme written as JSON. Use it as adapter: \"./my-theme.json\" in the @plugin \"uniskin\" options. Nothing in the file is executed. Keys named __proto__, constructor or prototype are rejected at any depth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Editor hint; ignored by uniskin."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Adapter name, used in build warnings."
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "pattern": "^--"
+      },
+      "description": "CSS custom properties emitted on rootSelector. Deep-merged over the default tokens."
+    },
+    "rootSelector": {
+      "type": "string",
+      "description": "Selector the tokens are emitted under. Defaults to :root."
+    },
+    "darkTokens": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "propertyNames": {
+        "pattern": "^--"
+      },
+      "description": "Token overrides for dark mode. When present, replaces the default dark tokens entirely."
+    },
+    "darkRootSelector": {
+      "type": "string",
+      "description": "Selector darkTokens are emitted under. Defaults to \".dark, [data-theme=\"dark\"]\"."
+    },
+    "keyframes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/rule"
+      },
+      "description": "Extra @keyframes keyed by name, merged over the built-in keyframes."
+    },
+    "components": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "button",
+          "button-group",
+          "link",
+          "file",
+          "input",
+          "textarea",
+          "select",
+          "input-group",
+          "input-addon",
+          "checkbox",
+          "radio",
+          "switch",
+          "field",
+          "field-label",
+          "field-hint",
+          "field-error",
+          "card",
+          "card-header",
+          "card-body",
+          "card-footer",
+          "badge",
+          "alert",
+          "table",
+          "table-wrap",
+          "table-sort",
+          "drag-handle",
+          "drop-indicator",
+          "accordion",
+          "accordion-item",
+          "accordion-trigger",
+          "accordion-panel",
+          "progress",
+          "progressbar",
+          "progressbar-indicator",
+          "tooltip",
+          "tooltip-anchor",
+          "tooltip-surface",
+          "toast",
+          "toast-region",
+          "dropdown",
+          "menu",
+          "menu-item",
+          "menu-label",
+          "menu-separator",
+          "list",
+          "list-item",
+          "stat",
+          "stat-label",
+          "stat-value",
+          "stat-hint",
+          "empty",
+          "empty-title",
+          "empty-description",
+          "empty-actions",
+          "steps",
+          "step",
+          "navbar",
+          "navbar-inner",
+          "navbar-brand",
+          "navbar-nav",
+          "navbar-link",
+          "navbar-actions",
+          "navigation-menu",
+          "navigation-list",
+          "navigation-item",
+          "navigation-trigger",
+          "navigation-link",
+          "navigation-content",
+          "navigation-viewport",
+          "navigation-indicator",
+          "scroll-area",
+          "aspect-ratio",
+          "carousel",
+          "carousel-track",
+          "carousel-slide",
+          "carousel-prev",
+          "carousel-next",
+          "carousel-dots",
+          "carousel-dot",
+          "menubar",
+          "menubar-trigger",
+          "avatar",
+          "skeleton",
+          "skeleton-text",
+          "skeleton-circle",
+          "spinner",
+          "popover",
+          "popover-surface",
+          "kbd",
+          "separator",
+          "breadcrumb",
+          "pagination",
+          "pagination-item",
+          "slider",
+          "modal",
+          "modal-box",
+          "tabs",
+          "tab",
+          "collapsible",
+          "collapsible-trigger",
+          "collapsible-panel",
+          "hover-card",
+          "hover-card-content",
+          "toggle",
+          "toggle-group",
+          "command",
+          "command-input",
+          "command-list",
+          "command-group",
+          "command-heading",
+          "command-item",
+          "command-shortcut",
+          "command-empty",
+          "calendar",
+          "calendar-header",
+          "calendar-title",
+          "calendar-nav",
+          "calendar-grid",
+          "calendar-day",
+          "rating",
+          "rating-star",
+          "tree",
+          "tree-group",
+          "tree-item",
+          "timeline",
+          "timeline-item",
+          "timeline-marker",
+          "timeline-content",
+          "timeline-time",
+          "timeline-title",
+          "timeline-body",
+          "dropzone",
+          "dropzone-icon",
+          "dropzone-title",
+          "dropzone-hint",
+          "dropzone-input",
+          "dropzone-file",
+          "resizable",
+          "resizable-panel",
+          "resizable-handle",
+          "chart-legend",
+          "chart-swatch",
+          "chart-tooltip",
+          "editor",
+          "editor-toolbar",
+          "editor-button",
+          "editor-separator",
+          "editor-content",
+          "prose",
+          "time-picker",
+          "time-picker-column",
+          "time-picker-option",
+          "calendar-select",
+          "calendar-footer",
+          "tag",
+          "tag-remove",
+          "combobox",
+          "combobox-input",
+          "combobox-trigger",
+          "combobox-clear",
+          "combobox-list",
+          "combobox-option",
+          "combobox-group",
+          "combobox-heading",
+          "combobox-empty",
+          "input-otp",
+          "input-otp-slot",
+          "input-otp-separator",
+          "sidebar",
+          "sidebar-inset",
+          "sidebar-header",
+          "sidebar-footer",
+          "sidebar-group",
+          "sidebar-label"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/component"
+      },
+      "description": "Per-component overrides, deep-merged over the default theme."
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "description": "CSS declarations (string values) or nested rule objects.",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/$defs/rule"
+          }
+        ]
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/rule"
+        },
+        "intents": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "primary",
+              "secondary",
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "dark"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "styles": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "outline",
+              "ghost",
+              "soft"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "sizes": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "sm",
+              "lg"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "states": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "disabled",
+              "loading",
+              "active"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "variants": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "not": {
+              "enum": [
+                "primary",
+                "secondary",
+                "success",
+                "warning",
+                "danger",
+                "info",
+                "dark",
+                "outline",
+                "ghost",
+                "soft",
+                "sm",
+                "lg",
+                "disabled",
+                "loading",
+                "active"
+              ]
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/rule"
+          },
+          "description": "Variants of your own (lowercase letters, digits and dashes). Not a built-in intent, style, size or state."
+        }
+      }
+    }
+  }
+}

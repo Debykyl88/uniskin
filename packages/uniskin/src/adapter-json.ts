@@ -156,7 +156,7 @@ export function parseAdapterJson(text: string, source: string): Adapter {
     value = JSON.parse(text);
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);
-    throw new Error(`[uniskin] ${source} is not valid JSON: ${reason}`);
+    throw new Error(`[uniskin] ${source} is not valid JSON: ${reason}`, { cause: err });
   }
   const problems = adapterJsonProblems(value);
   if (problems.length > 0) {
@@ -176,7 +176,7 @@ export function loadAdapterJson(file: string): Adapter {
     text = readFileSync(file, "utf8");
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);
-    throw new Error(`[uniskin] Could not read adapter file ${file}: ${reason}`);
+    throw new Error(`[uniskin] Could not read adapter file ${file}: ${reason}`, { cause: err });
   }
   return parseAdapterJson(text, file);
 }
