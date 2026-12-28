@@ -8,7 +8,9 @@ export interface UniskinOptions {
   /**
    * Which adapter to use: `"default"`, a package shorthand (`"shadcn"`,
    * `"daisyui"` → `@uniskin/shadcn`, `@uniskin/daisyui`), any package
-   * name, or a path to a local adapter file (`"./my-adapter.js"`).
+   * name, a path to a local adapter file (`"./my-adapter.js"`), or a
+   * declarative JSON theme (`"./my-theme.json"`, validated against
+   * `uniskin/adapter.schema.json`; nothing in it is executed).
    * Paths and package names resolve relative to the stylesheet that
    * declared `@plugin` — falling back to the process cwd when uniskin is
    * invoked directly from JavaScript.

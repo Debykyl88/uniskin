@@ -47,6 +47,8 @@ In your Tailwind entry CSS:
   `uniskin-adapter-name`, then `name`;
 - a path like `"./my-adapter.js"` — resolved **relative to the stylesheet
   that declares `@plugin`**, not the project root.
+- a path to a declarative JSON theme like `"./my-theme.json"` — data only, validated
+  against `uniskin/adapter.schema.json`; see [Writing a Uniskin adapter](writing-adapters.md#declarative-json-adapters).
 
 That's it — markup needs nothing else:
 
